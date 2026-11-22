@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { TabsItem, TimelineItem } from '@nuxt/ui'
 import { ANALYTICS_EVENTS, trackAttrs } from '#shared/analytics'
-import { DOCS_URL, DOWNLOAD_URL } from '#shared/site'
+import { DOCS_HOSTED_URL, DOCS_SELF_HOST_URL, DOCS_SETUP_PANEL_URL, DOWNLOAD_URL } from '#shared/site'
 
 const BEPINEX_URL = 'https://builds.bepinex.dev/projects/bepinex_be/735/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.735%2B5fef357.zip'
 const DEVELOPER_PORTAL_URL = 'https://discord.com/developers/applications'
-const SELF_HOST_GUIDE_URL = `${DOCS_URL}/getting-started/self-host-setup`
-const HOSTED_GUIDE_URL = `${DOCS_URL}/getting-started/hosted-setup`
 const guideLink = (guide: string) => trackAttrs(ANALYTICS_EVENTS.guide, { guide })
 
 const hosted = useHostedView()
@@ -128,7 +126,7 @@ const TIMELINE_UI = {
         </UTimeline>
         <UAlert color="neutral" variant="outline" icon="i-lucide-book-open" class="mt-2" :ui="{ icon: 'text-(--indigo-text)', description: 'text-[15px] text-muted' }">
           <template #description>
-            Every config key is explained in the <ULink :to="SELF_HOST_GUIDE_URL" rel="noopener" class="inline-link" v-bind="guideLink('self-host')">self-hosting guide</ULink>.
+            Every config key is explained in the <ULink :to="DOCS_SELF_HOST_URL" rel="noopener" class="inline-link" v-bind="guideLink('self-host')">self-hosting guide</ULink>.
           </template>
         </UAlert>
       </template>
@@ -163,7 +161,8 @@ const TIMELINE_UI = {
           <template #setup-description>
             <p>
               An admin runs <code class="code">/setup</code> in your server, presses <b>Create secret</b> and copies the secret. It is
-              shown only once.
+              shown only once. The <ULink :to="DOCS_SETUP_PANEL_URL" rel="noopener" class="inline-link" v-bind="guideLink('setup-panel')">setup panel guide</ULink>
+              explains every page of <code class="code">/setup</code> and the permissions the bot needs.
             </p>
           </template>
           <template #hosted-description>
@@ -175,7 +174,7 @@ const TIMELINE_UI = {
           </template>
         </UTimeline>
         <p class="mt-2">
-          More detail in the <ULink :to="HOSTED_GUIDE_URL" rel="noopener" class="inline-link" v-bind="guideLink('hosted')">hosted setup guide</ULink>.
+          More detail in the <ULink :to="DOCS_HOSTED_URL" rel="noopener" class="inline-link" v-bind="guideLink('hosted')">hosted setup guide</ULink>.
         </p>
       </template>
     </UTabs>
