@@ -5,6 +5,7 @@ export const UMAMI_SCRIPT_URLS: readonly string[] = [`${UMAMI_ORIGIN}/script.js`
 export const ANALYTICS_EVENTS = {
   github: 'github-click',
   privacy: 'privacy-click',
+  website: 'website-click',
   editPage: 'edit-page-click',
   pageNav: 'page-nav-click',
   searchOpen: 'search-open',

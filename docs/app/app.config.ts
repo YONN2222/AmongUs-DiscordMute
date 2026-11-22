@@ -9,6 +9,7 @@ export default defineAppConfig({
     rootDir: 'docs',
   },
   socials: {},
+  seo: { titleTemplate: '%s | DiscordMute' },
   ui: {
     colors: { primary: 'red', neutral: 'zinc' },
     button: {
