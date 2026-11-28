@@ -8,7 +8,6 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using DiscordMute.Config;
 using DiscordMute.Core;
-using DiscordMute.Patches;
 using HarmonyLib;
 
 namespace DiscordMute;
@@ -40,7 +39,7 @@ public class DiscordMutePlugin : BasePlugin
             BepInEx.Logging.Logger.Listeners.Add(new BotLogListener());
 
             _harmony = new Harmony(PluginInfo.Id);
-            ApplyPatches();
+            _harmony.PatchAll();
 
             PluginLog.LogInfo($"{PluginInfo.Name} v{PluginInfo.Version} loaded.");
         }
@@ -50,40 +49,6 @@ public class DiscordMutePlugin : BasePlugin
         }
     }
 
-    private static readonly Type[] PatchTypes =
-    [
-        typeof(HudManagerUpdatePatch),
-        typeof(MainMenuPatch),
-        typeof(ExitGamePatch),
-        typeof(DisconnectedPatch),
-        typeof(BecomeHostPatch),
-        typeof(PlayerLeftPatch),
-        typeof(DmLobbyStartPatch),
-        typeof(GameStartPatch),
-        typeof(GameEndPatch),
-        typeof(MeetingStartPatch),
-        typeof(MeetingEndPatch),
-        typeof(ChatCommandPatch),
-        typeof(RemoteChatInterceptPatch),
-        typeof(QuickChatLinkSendPatch),
-        typeof(QuickChatLinkReceivePatch),
-    ];
-
-    /// <summary>A patch that fails on one platform must not take the others down with it.</summary>
-    private void ApplyPatches()
-    {
-        foreach (var patchType in PatchTypes)
-        {
-            try
-            {
-                _harmony.PatchAll(patchType);
-            }
-            catch (Exception ex)
-            {
-                PluginLog.LogError($"Could not apply {patchType.Name}: {ex}");
-            }
-        }
-    }
     private static string _configPath;
 
     /// <summary>Starlight on Android cannot write next to the game, so the config lives in its data folder there.</summary>
