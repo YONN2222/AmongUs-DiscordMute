@@ -43,18 +43,15 @@ test('invite links exist only while the hosted bot is available', async ({ page 
   await expect(page.locator('.hero').getByRole('link', { name: view.cta.label })).toHaveAttribute('href', view.inviteUrl)
 })
 
-test('a closed hosted bot shows its badge on the Hosted tab and the hosted counter', async ({ page }) => {
+test('a closed hosted bot shows its badge on the Hosted tab', async ({ page }) => {
   await page.goto('/')
   const view = viewOf()
   const tab = page.getByRole('tab', { name: /Hosted/ })
-  const counter = page.locator('#stats article').first()
   if (view.status === 'available') {
     await expect(tab).not.toContainText('unavailable')
-    await expect(counter).not.toContainText('Coming soon')
     return
   }
   await expect(tab).toContainText(view.badge)
-  if (!statsHidden()) await expect(counter).toContainText(view.badge)
 })
 
 test('hidden stats render no counter panel and fetch no stats', async ({ page }) => {

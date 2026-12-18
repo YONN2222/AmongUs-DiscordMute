@@ -40,12 +40,11 @@ export class DiscordVoiceAdapter implements VoiceAdapter, NicknameAdapter {
         return this.voiceState(guildId, discordId)?.channelId ?? null;
     }
 
+    /** Always asks Discord: without the Server Members intent a member's own nickname change never reaches the cache. */
     async nicknameOf(guildId: string, discordId: string): Promise<{ nick: string | null } | null> {
-        const guild = this.guild(guildId);
-        const cached = guild.members.cache.get(discordId);
-        if (cached) return { nick: cached.nickname };
         try {
-            return { nick: (await guild.members.fetch(discordId)).nickname };
+            const member = await this.guild(guildId).members.fetch({ user: discordId, force: true });
+            return { nick: member.nickname };
         } catch (err) {
             if (isUnknownMember(err)) return null;
             throw err;

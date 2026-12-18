@@ -1,6 +1,6 @@
 import { Client, GatewayIntentBits } from "discord.js";
 
-export const DISCORD_INTENTS = ["Guilds", "GuildVoiceStates", "GuildMembers"] as const;
+export const DISCORD_INTENTS = ["Guilds", "GuildVoiceStates"] as const;
 
 export interface ShardAssignment {
     shards: number[];
