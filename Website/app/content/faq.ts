@@ -18,9 +18,15 @@ export function faqFor(hosted: HostedView): FaqEntry[] {
 export const FAQ: readonly FaqEntry[] = [
   {
     id: 'platforms',
-    question: 'Which platforms are supported?',
+    question: 'Does every player need the mod?',
     answer:
       'Only the host needs the mod, and the host plays on Windows: Steam, Epic Games or the Microsoft Store, all with the 64-bit BepInEx build. itch.io builds are still 32-bit and are not supported. The other players can join from any platform, they only need a linked Discord account.',
+  },
+  {
+    id: 'mobile',
+    question: 'Does it work on mobile or Android?',
+    answer:
+      'Players on phones and tablets are muted like everyone else, they only need a linked Discord account. The host has to play on a Windows PC for now. Hosting from Android through Starlight is coming soon.',
   },
   {
     id: 'install',
@@ -39,6 +45,12 @@ export const FAQ: readonly FaqEntry[] = [
     question: 'When does it mute and unmute?',
     answer:
       'Everyone can talk in the lobby. When the round starts, every linked player in the voice channel the host is in gets muted. In meetings the living can talk, and dead players stay muted until the game ends. When the game ends or the connection to the mod drops, the bot unmutes everyone it muted, and after a crash or restart it does the same. Mutes it did not set itself are left alone.',
+  },
+  {
+    id: 'modded',
+    question: 'Does it work in modded and LAN lobbies?',
+    answer:
+      'Yes. DiscordMute is a normal BepInEx plugin, so it runs next to other BepInEx mods. With EHR, a blackmailed player stays muted in meetings. It works in online and LAN lobbies, but not in Freeplay.',
   },
   {
     id: 'permissions',

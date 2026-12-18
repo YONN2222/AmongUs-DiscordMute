@@ -1,7 +1,7 @@
 ---
 seo:
-  title: DiscordMute documentation
-  description: Set up and run DiscordMute, an Among Us plugin and Discord bot that mutes your voice channel during rounds and unmutes the living in meetings.
+  title: Among Us Discord Auto Mute Bot Docs
+  description: Docs for DiscordMute, the free Among Us mod and Discord bot that auto mutes your voice channel during rounds and unmutes the living in meetings.
 ---
 
 ::u-page-hero
@@ -161,7 +161,7 @@ Most problems come down to a wrong plugin secret, a broken path in the config or
   ---
   color: primary
   size: xl
-  to: /faq/faq
+  to: /faq
   trailing-icon: i-lucide-arrow-right
   ---
   Open the FAQ

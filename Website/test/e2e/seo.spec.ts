@@ -18,7 +18,7 @@ async function jsonLdTypes(page: Page): Promise<string[]> {
 
 test('home has title, description, canonical', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle('DiscordMute: automatic Discord muting for Among Us')
+  await expect(page).toHaveTitle('Among Us Discord Bot and Auto Mute Mod | DiscordMute')
   expect(await attr(page, 'link[rel="canonical"]', 'href')).toBe(`${ORIGIN}/`)
   const description = (await attr(page, 'meta[name="description"]', 'content')) ?? ''
   expect(description.length).toBeGreaterThanOrEqual(50)

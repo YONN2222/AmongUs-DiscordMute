@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AccordionItem } from '@nuxt/ui'
 import { ANALYTICS_EVENTS, trackAttrs, trackEvent } from '#shared/analytics'
-import { GITHUB_URL } from '#shared/site'
+import { DOCS_FAQ_URL, GITHUB_URL } from '#shared/site'
 import { faqFor } from '~/content/faq'
 
 const hosted = useHostedView()
@@ -32,8 +32,9 @@ const ui = {
 <template>
   <SiteSection id="faq" title="Questions" tight>
     <template #description>
-      Short answers to what people ask most. Still stuck?
-      <ULink :to="`${GITHUB_URL}/issues`" rel="noopener" class="issue-link" v-bind="trackAttrs(ANALYTICS_EVENTS.github, { location: 'faq' })">Open an issue on GitHub</ULink>.
+      Short answers to what people ask most. Still stuck? Check the
+      <ULink :to="DOCS_FAQ_URL" rel="noopener" class="issue-link" v-bind="trackAttrs(ANALYTICS_EVENTS.docs, { location: 'faq' })">troubleshooting FAQ in the docs</ULink> or
+      <ULink :to="`${GITHUB_URL}/issues`" rel="noopener" class="issue-link" v-bind="trackAttrs(ANALYTICS_EVENTS.github, { location: 'faq' })">open an issue on GitHub</ULink>.
     </template>
     <div class="faq-list">
       <div v-for="(column, index) in columns" :key="index" v-reveal="index * 90">
