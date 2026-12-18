@@ -90,8 +90,7 @@ const TIMELINE_UI = {
             <p>
               In the <code class="code">DiscordBot</code> folder of the release, rename <code class="code">config.example.json</code>
               to <code class="code">config.json</code>. Create an application and bot in the
-              <ULink :to="DEVELOPER_PORTAL_URL" rel="noopener" class="inline-link" v-bind="guideLink('developer-portal')">Discord Developer Portal</ULink> and turn on
-              <b>Server Members Intent</b> under Bot, and invite the bot with the <code class="code">bot</code> and
+              <ULink :to="DEVELOPER_PORTAL_URL" rel="noopener" class="inline-link" v-bind="guideLink('developer-portal')">Discord Developer Portal</ULink>, and invite the bot with the <code class="code">bot</code> and
               <code class="code">applications.commands</code> scopes (permission integer
               <code class="code">146877440</code>). Then fill in the token and the application ID. Everything else is set in
               Discord with <code class="code">/setup</code>.

@@ -166,8 +166,12 @@ describe("DiscordVoiceAdapter", () => {
         );
     });
 
-    it("reads nicknames from the member cache", async () => {
-        expect(await adapter.nicknameOf(GUILD, CREW)).toEqual({ nick: "Crewmate" });
+    it("reads the nickname from Discord, not from a stale member cache", async () => {
+        probe.respond("GET", /\/guilds\/\d+\/members\/(\d+)$/, ({ match }) =>
+            member(match[1], match[1] === CREW ? "Renamed" : null),
+        );
+
+        expect(await adapter.nicknameOf(GUILD, CREW)).toEqual({ nick: "Renamed" });
         expect(await adapter.nicknameOf(GUILD, HOST)).toEqual({ nick: null });
     });
 

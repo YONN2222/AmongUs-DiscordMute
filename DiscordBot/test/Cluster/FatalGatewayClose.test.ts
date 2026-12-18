@@ -6,7 +6,7 @@ import { WebSocketServer } from "ws";
 import { createDiscordClient, DISCORD_INTENTS } from "../../src/Cluster/CreateDiscordClient";
 import { fatalGatewayCloseMessage, onFatalGatewayClose } from "../../src/Cluster/FatalGatewayClose";
 
-const MEMBERS_INTENT_MESSAGE = "Enable the Server Members intent for the bot in the Discord developer portal";
+const MEMBERS_INTENT_MESSAGE = "Discord refused a privileged gateway intent the bot asked for";
 
 describe("fatalGatewayCloseMessage", () => {
     it("explains the codes discord.js does not recover from", () => {

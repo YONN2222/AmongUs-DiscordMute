@@ -6,8 +6,7 @@ const FATAL_CLOSE_MESSAGES: Partial<Record<number, string>> = {
     [GatewayCloseCodes.ShardingRequired]:
         "Discord requires more shards for this bot, raise clusters.total or clusters.shardsPerCluster in config.json",
     [GatewayCloseCodes.InvalidIntents]: "Discord rejected the gateway intents the bot asked for",
-    [GatewayCloseCodes.DisallowedIntents]:
-        "Enable the Server Members intent for the bot in the Discord developer portal",
+    [GatewayCloseCodes.DisallowedIntents]: "Discord refused a privileged gateway intent the bot asked for",
 };
 
 /** The message for a gateway close code that a reconnect or restart cannot fix, or null for any other code. */
