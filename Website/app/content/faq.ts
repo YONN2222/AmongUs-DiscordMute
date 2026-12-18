@@ -26,7 +26,7 @@ export const FAQ: readonly FaqEntry[] = [
     id: 'mobile',
     question: 'Does it work on mobile or Android?',
     answer:
-      'Players on phones and tablets are muted like everyone else, they only need a linked Discord account. The host has to play on a Windows PC for now. Hosting from Android through Starlight is coming soon.',
+      'Players on phones and tablets are muted like everyone else, they only need a linked Discord account. The host has to play on a Windows PC.',
   },
   {
     id: 'install',
