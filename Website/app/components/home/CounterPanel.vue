@@ -10,8 +10,6 @@ const COUNTERS: Record<CounterKey, { label: string; icon: string }> = {
 const EMPTY: ModeCount = { total: 0, selfHost: 0, hosted: 0 }
 
 const { stats, unavailable } = usePublicStats()
-const hosted = useHostedView()
-const hostedOpen = computed(() => hosted.value.status === 'available')
 
 const readouts = computed(() => {
   const current = stats.value
@@ -27,26 +25,13 @@ const readouts = computed(() => {
 
 <template>
   <SiteSection id="stats" title="Rounds kept quiet">
-    <template #description>Totals from self-hosted and hosted bots.</template>
+    <template #description>Every game DiscordMute has muted so far.</template>
     <div class="panel">
       <div class="stats" :class="{ veiled: unavailable }" :aria-hidden="unavailable || undefined">
         <div v-for="(r, index) in readouts" :key="r.key" v-reveal="index * 90">
           <UCard variant="soft" as="article" class="h-full">
             <h3 class="stat-label"><UIcon :name="r.icon" class="stat-icon" />{{ r.label }}</h3>
             <HomeCountUp class="stat-num" :value="r.count.total" />
-            <dl class="split">
-              <div>
-                <dt><UIcon name="i-lucide-server" class="split-icon" />Self-hosted</dt>
-                <dd><HomeCountUp :value="r.count.selfHost" /></dd>
-              </div>
-              <div>
-                <dt><UIcon name="i-lucide-cloud" class="split-icon" />Hosted</dt>
-                <dd>
-                  <HomeCountUp :class="{ soon: !hostedOpen }" :value="r.count.hosted" />
-                  <UBadge v-if="!hostedOpen" color="neutral" variant="soft" :label="hosted.badge" />
-                </dd>
-              </div>
-            </dl>
           </UCard>
         </div>
       </div>
@@ -71,14 +56,7 @@ const readouts = computed(() => {
 .stats.veiled { visibility: hidden; }
 .stat-label { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 16px; font-weight: 500; }
 .stat-icon { width: 20px; height: 20px; color: var(--accent-text); }
-.stat-num { display: block; font-size: 72px; font-weight: 600; line-height: 1; margin: 18px 0 28px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.split { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line); }
-.split > div { padding-top: 18px; }
-.split > div + div { border-left: 1px solid var(--line); padding-left: 20px; }
-.split dt { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
-.split-icon { width: 16px; height: 16px; }
-.split dd { margin: 6px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.soon { color: var(--dim); }
+.stat-num { display: block; font-size: 72px; font-weight: 600; line-height: 1; margin: 18px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .unavailable { position: absolute; inset: 0; border-radius: var(--radius-card); background: var(--surface); }
 .note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; color: var(--dim); font-size: 14px; text-align: center; }
 .note-icon { width: 16px; height: 16px; flex: none; }
@@ -89,7 +67,5 @@ const readouts = computed(() => {
 
 @media (max-width: 400px) {
   .stat-num { font-size: 48px; }
-  .split dd { font-size: 20px; }
-  .split > div + div { padding-left: 14px; }
 }
 </style>

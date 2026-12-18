@@ -27,10 +27,6 @@ test('shows games muted 1,234 and players linked 56', async ({ page }) => {
   const players = stats.locator('article', { hasText: 'Players linked' })
   await expect(games.locator('.stat-num')).toHaveText('1,234')
   await expect(players.locator('.stat-num')).toHaveText('56')
-  await expect(games.locator('dd').first()).toHaveText('1,000')
-  await expect(games.locator('dd').nth(1)).toContainText('234')
-  await expect(players.locator('dd').first()).toHaveText('40')
-  await expect(players.locator('dd').nth(1)).toContainText('16')
 })
 
 test('does not render hidden counters', async ({ page }) => {
